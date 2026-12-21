@@ -4,6 +4,30 @@ This is a plan plus an unintegrated workflow prototype in `rune/`. The
 prototype is not an installable plugin. The existing root package remains the
 legacy Electron plugin; do not install it expecting Rune support.
 
+The 2.6.6 plugin context's `session.context` contains only the active context
+after compaction. The HTTP export endpoint
+`GET /api/experimental/session/{sessionID}/export` returns projected history,
+but excludes unsettled messages and the inbox. Its source is
+[`session/transfer.ts`](https://github.com/anomalyco/opencode/blob/v2.6.6/packages/core/src/session/transfer.ts).
+An integration must obtain a complete, bound export over an authenticated
+connection and handle active sessions and queued messages explicitly. The
+2.6.6 plugin context does not expose this export directly.
+
+`test/v2_export_smoke.py` starts its own server with disposable directories and
+tests an imported synthetic transcript plus a queued message. It never connects
+to the existing service:
+
+```sh
+python3 rune/test/v2_export_smoke.py \
+  --binary /absolute/path/to/opencode --confirm-isolated
+```
+
+The 2.6.6 `session.generate` implementation makes a one-shot model request,
+but its request includes the session's tool definitions. Do not assume that it
+enforces a tool-free policy without additional verification. The stateless
+`experimental.generate.text` API documents tool-free generation, but requires
+the caller to supply the intended context and account for size and privacy.
+
 ## Verified extension boundaries
 
 The [GUI guide](https://opencode.ai/docs/build/plugins/gui) describes a
