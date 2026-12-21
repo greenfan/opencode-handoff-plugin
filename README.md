@@ -48,6 +48,20 @@ does not include voice, and is not included in the desktop package. It has not
 been deployed or tested end-to-end against a real OpenCode session.
 `legacy/web/` preserves the earlier extraction for reference.
 
+### Handoff in action
+
+Open Handoff from the composer, choose how much detail to include, then review
+and edit the draft before saving and continuing.
+
+![Handoff button in the OpenCode composer](docs/screenshots/handoff-button.webp)
+
+| Configure the handoff | Review the draft |
+| --- | --- |
+| ![Handoff options for instructions, model, and comprehensiveness](docs/screenshots/handoff-options.webp) | ![Editable handoff draft with save and continue controls](docs/screenshots/handoff-review.webp) |
+
+These screenshots show the earlier combined web integration. The standalone
+adapter in this repository does not include the Voice button.
+
 ## Privacy and safety
 
 Archives can contain conversation text, tool inputs/outputs, reasoning, paths,
