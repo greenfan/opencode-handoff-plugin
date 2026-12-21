@@ -88,7 +88,8 @@ npm pack --dry-run
 Web adapter tests run separately; see `web/README.md`. These checks do not
 validate a real model or OpenCode session. The existing desktop bundle is
 preserved in source form; a new Rune implementation will need a separate port
-and real-host tests.
+and real-host tests. See the [Rune port design](docs/rune-port-design.md) for
+the current plan and an opt-in isolated V2 session smoke test.
 
 ## License
 
