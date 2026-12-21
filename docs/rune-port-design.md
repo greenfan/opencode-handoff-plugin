@@ -1,6 +1,7 @@
 # Rune port: design and verification plan
 
-This is a plan, not an implementation. The existing root package remains the
+This is a plan plus an unintegrated workflow prototype in `rune/`. The
+prototype is not an installable plugin. The existing root package remains the
 legacy Electron plugin; do not install it expecting Rune support.
 
 ## Verified extension boundaries
