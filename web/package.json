@@ -1,0 +1,16 @@
+{
+  "name": "opencode-handoff-web-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Legacy OpenCode web handoff reverse proxy",
+  "license": "MIT",
+  "files": ["client", "test", "cli.cjs", "config.cjs", "save-handler.cjs", "server.cjs", "LICENSE", "LICENSE-desktop"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node cli.cjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "http-proxy": "1.18.1"
+  }
+}

@@ -2,7 +2,7 @@
 
 Create an editable summary of a conversation, archive the transcript, and
 continue in a new session. This repository preserves the **legacy Electron
-desktop plugin** and extracts the handoff-specific parts of a web adapter.
+desktop plugin** and a separate web handoff adapter.
 The live installation was not modified.
 
 ## Compatibility
@@ -10,7 +10,7 @@ The live installation was not modified.
 | Host | Status |
 | --- | --- |
 | OpenCode Desktop **2.5.1.C**, Electron | Original desktop plugin's reported target; not independently retested here. The original package describes its target as 2.5.1+. Other versions are unverified. |
-| OpenCode **2.4.5** web | The original combined voice/handoff proxy was exercised with this server. The handoff-only extraction in `legacy/web` has **not** been integration-tested and is not a standalone plugin. |
+| OpenCode **2.4.5** web | The original combined voice/handoff proxy was exercised with this server. The standalone adapter in `web/` is derived from it; see its test and deployment limitations. |
 | Current Rune-based OpenCode Desktop | **Not supported.** It does not load legacy Electron `.cjs` GUI plugins. A port is future work. |
 | OpenCode V1, TUI, other releases | Not tested; no compatibility claimed. |
 
@@ -40,14 +40,13 @@ the generated draft before continuing. The plugin writes a Markdown handoff
 under `.opencode/handoffs/` and a transcript under `.opencode/archives/`,
 then creates a session and submits the handoff.
 
-## Web extraction
+## Web adapter
 
-Web support is deferred. `legacy/web/` contains browser-side handoff code extracted from the 2.4.5
-deployment and its save-handler logic. It requires a compatible authenticated
-reverse proxy, script injection, and service-worker handling. **It is not a
-drop-in install or a tested replacement for the live proxy, and is not included
-in the desktop package.** See
-[`legacy/web/README.md`](legacy/web/README.md).
+The separate [`web/`](web/README.md) package provides the Handoff UI through
+an HTTP/WebSocket reverse proxy. It is **not** a standard OpenCode GUI plugin,
+does not include voice, and is not included in the desktop package. It has not
+been deployed or tested end-to-end against a real OpenCode session.
+`legacy/web/` preserves the earlier extraction for reference.
 
 ## Privacy and safety
 
@@ -65,16 +64,17 @@ when generating a summary.
 
 ## Development
 
-Node.js 18 or newer is needed for the lightweight checks:
+Node.js 18 or newer is needed for the lightweight desktop checks:
 
 ```sh
 npm test
 npm pack --dry-run
 ```
 
-These checks do not run OpenCode or validate a real model, GUI, or web
-session. The existing desktop bundle is preserved in source form; a new Rune
-implementation will need a separate port and real-host tests.
+Web adapter tests run separately; see `web/README.md`. These checks do not
+validate a real model or OpenCode session. The existing desktop bundle is
+preserved in source form; a new Rune implementation will need a separate port
+and real-host tests.
 
 ## License
 
