@@ -18,9 +18,13 @@ function getter(overrides = {}) {
   return { calls, get }
 }
 
-test("uses the export and checks that the source is idle and unqueued before and after", async () => {
+test("uses the export and records the source state before and after", async () => {
   const { get, calls } = getter()
-  assert.equal(await readSnapshot(source, get), transcript)
+  const result = await readSnapshot(source, get)
+  assert.deepEqual(result, { ...transcript, capture: {
+    before: { running: false, inbox: [] },
+    after: { running: false, inbox: [] },
+  } })
   assert.deepEqual(calls.map(([path]) => path), [
     "/api/session/active",
     "/api/session/ses_test/inbox",
@@ -30,26 +34,28 @@ test("uses the export and checks that the source is idle and unqueued before and
   ])
 })
 
-test("rejects running or queued sessions before reading their export", async () => {
-  for (const [path, result] of [
-    ["/api/session/active", { data: { ses_test: {} } }],
-    ["/api/session/ses_test/inbox", { data: [{ type: "user" }] }],
-  ]) {
-    const { get, calls } = getter({ [path]: () => result })
-    await assert.rejects(readSnapshot(source, get), /running|queued/)
-    assert.equal(calls.some(([name]) => name.endsWith("/export")), false)
-  }
+test("allows running sessions with queued input and records both", async () => {
+  const inbox = [{ type: "user", text: "queued" }]
+  const { get } = getter({
+    "/api/session/active": () => ({ data: { ses_test: {} } }),
+    "/api/session/ses_test/inbox": () => ({ data: inbox }),
+  })
+  const result = await readSnapshot(source, get)
+  assert.deepEqual(result.capture.before, { running: true, inbox })
+  assert.deepEqual(result.capture.after, { running: true, inbox })
 })
 
-test("rejects a session that starts or queues input during the export", async () => {
-  for (const [path, result] of [
+test("records a session that starts or queues input during the export", async () => {
+  for (const [path, response] of [
     ["/api/session/active", { data: { ses_test: {} } }],
     ["/api/session/ses_test/inbox", { data: [{ type: "user" }] }],
   ]) {
     let checks = 0
     const initial = path.endsWith("/inbox") ? { data: [] } : { data: {} }
-    const { get } = getter({ [path]: () => (++checks === 1 ? initial : result) })
-    await assert.rejects(readSnapshot(source, get), /running|queued/)
+    const { get } = getter({ [path]: () => (++checks === 1 ? initial : response) })
+    const result = await readSnapshot(source, get)
+    if (path.endsWith("/inbox")) assert.deepEqual(result.capture.after.inbox, [{ type: "user" }])
+    else assert.equal(result.capture.after.running, true)
   }
 })
 
@@ -62,6 +68,16 @@ test("rejects a different session, directory, or malformed result", async () => 
     const { get } = getter({ "/api/experimental/session/ses_test/export": () => ({ data }) })
     await assert.rejects(readSnapshot(source, get), /does not match/)
   }
+})
+
+test("accepts a server directory in Windows format", async () => {
+  const windows = { sessionID: "ses_test", directory: "C:\\project" }
+  const { get } = getter({
+    "/api/experimental/session/ses_test/export": () => ({
+      data: { info: { id: windows.sessionID, location: { directory: windows.directory } }, messages: [] },
+    }),
+  })
+  assert.equal((await readSnapshot(windows, get)).info.location.directory, windows.directory)
 })
 
 test("cancellation is passed to requests and prevents later calls", async () => {

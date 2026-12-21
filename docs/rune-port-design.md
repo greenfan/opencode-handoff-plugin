@@ -53,11 +53,10 @@ session's server, including remote workspaces; do not assume the desktop's
 local filesystem is the server filesystem.
 
 The server half must bind every request to the intended session and location,
-and validate RPC inputs and outputs. Archive the full transcript and reviewed
-handoff in the project only with safe path handling, private permissions, and
-failure reporting; never silently continue after an archive failure. Handle
-collisions without overwriting. Design and test protection against symlinks and
-concurrent path changes; simple path-prefix checks are insufficient.
+and validate RPC inputs and outputs. Archive the transcript and reviewed
+handoff with failure reporting; never silently continue after an archive
+failure. Handle collisions without overwriting. The prototype follows symlinks
+and uses the process umask rather than imposing filesystem permission rules.
 
 Streaming may use an isolated temporary fork, with tool execution explicitly
 prohibited, event filtering by server and session, cancellation, and cleanup

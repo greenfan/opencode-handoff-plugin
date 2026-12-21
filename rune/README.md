@@ -8,15 +8,15 @@ and fails closed when a creation or submission result is uncertain. Cancellation
 discards late results; the host adapter must also cancel its underlying work.
 No automatic cleanup of possibly created sessions is attempted.
 
-`src/archive.mjs` is an unintegrated Linux archive writer. It validates session
-and location, uses private files, exclusive creation, and no-follow directory
-opens. It assumes a trusted same-user filesystem: a process with the same
-identity can rename directories while writing. A failed write may leave a
-partial archive; callers must not continue after an error.
+`src/archive.mjs` is an unintegrated archive writer. It validates session and
+location and avoids overwriting existing files. It follows symlinks and uses
+normal filesystem permissions and the process umask; archives can contain
+sensitive conversation data. A failed write may leave a partial archive.
 
-`src/snapshot.mjs` can retrieve an export through an injected authenticated
-client and checks for active execution and queued input. Those checks do not
-lock the session; another client can change it immediately afterward.
+`src/snapshot.mjs` can retrieve an export through an injected client. Running
+and queued sessions are allowed; their state and inbox are recorded alongside
+the export. The export excludes unsettled messages, and the reads do not lock
+the session, so a snapshot of an active session may be incomplete.
 
 Server and GUI adapters, streaming, permission enforcement, a complete
 end-to-end flow, and real-host tests are not implemented. The workflow relies on its
