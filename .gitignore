@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+.opencode/archives/
+.opencode/handoffs/

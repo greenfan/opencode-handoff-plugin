@@ -1,0 +1,18 @@
+{
+  "name": "opencode-handoff",
+  "version": "1.0.0",
+  "description": "Legacy Electron GUI handoff plugin for OpenCode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/greenfan/opencode-handoff-plugin.git"
+  },
+  "keywords": ["opencode", "opencode-plugin", "handoff", "desktop"],
+  "files": ["gui-experimental.cjs", "legacy/LICENSE-desktop"],
+  "exports": {
+    "./gui-experimental": "./gui-experimental.cjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
