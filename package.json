@@ -12,7 +12,9 @@
   "exports": {
     "./gui-experimental": "./gui-experimental.cjs"
   },
+  "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "check:packages": "node scripts/check-packages.cjs"
   }
 }

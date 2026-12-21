@@ -13,7 +13,7 @@ An integration must obtain a complete, bound export over an authenticated
 connection and handle active sessions and queued messages explicitly. The
 2.6.6 plugin context does not expose this export directly.
 
-`test/v2_export_smoke.py` starts its own server with disposable directories and
+`rune/test/v2_export_smoke.py` starts its own server with disposable directories and
 tests an imported synthetic transcript plus a queued message. It never connects
 to the existing service:
 

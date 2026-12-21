@@ -60,6 +60,16 @@ test("adapter injects UI, authenticates saves, validates origin, and proxies upg
   const port = await listen(adapter);
   t.after(() => close(adapter));
   const base = `http://127.0.0.1:${port}`;
+  // Modern Node fetch replaces Host. Exercise the proxy's actual Host checks.
+  function fetch(url, { method, headers, body } = {}) {
+    return new Promise((resolve, reject) => {
+      const req = http.request(url, { method, headers }, (res) => {
+        resolve(new Response(Readable.toWeb(res), { status: res.statusCode, headers: res.headers }));
+      });
+      req.on("error", reject);
+      req.end(body);
+    });
+  }
   const headers = { host: "adapter.test" };
   const page = await fetch(base + "/index.html", { headers });
   assert.equal(page.status, 200);

@@ -1,7 +1,7 @@
 # Rune Handoff: work in progress
 
 This private package is **not an installable plugin**. It contains only a
-host-independent workflow and mock tests. The legacy packages are unchanged.
+host-independent workflow, archive writer, snapshot reader and tests.
 
 The workflow requires explicit review, archives before creating a continuation,
 and fails closed when a creation or submission result is uncertain. Cancellation
@@ -23,6 +23,6 @@ end-to-end flow, and real-host tests are not implemented. The workflow relies on
 adapters for isolation, server/location binding and durable safe archive writes;
 its tests do not establish those guarantees. Do not deploy this package.
 
-Run the isolated unit tests with `npm test` in this directory. For the export
+Run `npm ci` and `npm test` in this directory. For the export
 smoke test and its isolation requirements, see
 [`docs/rune-port-design.md`](../docs/rune-port-design.md).
