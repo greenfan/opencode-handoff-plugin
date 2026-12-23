@@ -45,7 +45,7 @@ adapter omits the Voice button.
 
 | Choose instructions and detail | Edit the draft before sending |
 | --- | --- |
-| ![Handoff settings](docs/screenshots/handoff-options.webp) | ![Editable summary and continuation controls](docs/screenshots/handoff-review.webp) |
+| ![Handoff settings](docs/screenshots/handoff-options.webp) ![Editable summary and continuation controls](docs/screenshots/handoff-review.webp) ![Handoff Rune Rust OpenCode 2.6.1 Web App](docs/screenshots/v2.6.png) 
 
 ## What gets saved
 
